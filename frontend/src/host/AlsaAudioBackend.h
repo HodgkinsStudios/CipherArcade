@@ -1,11 +1,10 @@
 #pragma once
 
-#include "../boards/pacman/core/Types.h"
 #include <string>
 #include <cstdint>
 #include <vector>
 
-namespace pacman_core {
+namespace cipherarcade_frontend {
 
 // Optional Ubuntu host playback. This class is deliberately outside the
 // emulated machine: PacmanAudio remains the deterministic 192 kHz source of
@@ -24,16 +23,16 @@ public:
     // Input is signed mono 192 kHz PCM. Pac-Man's internal stream is exactly
     // four times 48 kHz, so the host conversion is a deterministic 4:1 box
     // filter with no fractional clock or feedback into emulation.
-    void submit192k(const std::vector<s16>& samples) {submit(samples,192000);}
-    void submit(const std::vector<s16>& samples,int rate,int channels=1);
+    void submit192k(const std::vector<std::int16_t>& samples) {submit(samples,192000);}
+    void submit(const std::vector<std::int16_t>& samples,int rate,int channels=1);
     // Discard queued host audio and reset the 4:1 resampler. Used when the
     // timeline changes direction (rewind/load) so stale forward audio cannot
     // bleed into reverse or resumed playback.
     void flush();
 
-    u64 submittedSourceSamples() const { return submitted_source_samples_; }
-    u64 submittedHostFrames() const { return submitted_host_frames_; }
-    u64 droppedHostFrames() const { return dropped_host_frames_; }
+    std::uint64_t submittedSourceSamples() const { return submitted_source_samples_; }
+    std::uint64_t submittedHostFrames() const { return submitted_host_frames_; }
+    std::uint64_t droppedHostFrames() const { return dropped_host_frames_; }
 
 private:
     typedef int (*PcmOpenFn)(void**, const char*, int, int);
@@ -59,10 +58,10 @@ private:
     int64_t resample_sum_, resample_right_=0;
     int resample_count_;
     int resample_rate_=0;
-    u64 submitted_source_samples_;
-    u64 submitted_host_frames_;
-    u64 dropped_host_frames_;
-    std::vector<s16> host_buffer_;
+    std::uint64_t submitted_source_samples_;
+    std::uint64_t submitted_host_frames_;
+    std::uint64_t dropped_host_frames_;
+    std::vector<std::int16_t> host_buffer_;
 };
 
-} // namespace pacman_core
+} // namespace cipherarcade_frontend

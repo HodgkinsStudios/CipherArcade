@@ -4,7 +4,7 @@
 
 Open a ZIP or 7z archive from the File menu. All regular entries, including those under subdirectories, are identified by SHA-256 and size. The program matches complete required-chip manifests; filenames, paths and archive extensions are not used as identity. Extra files are tolerated; missing, corrupt or ambiguous sets are rejected. Required Namco MCU firmware and other board PROMs must be in the same archive. Limits: 4,096 regular entries, 64 MiB per entry, 256 MiB aggregate uncompressed data. Archives are read into memory without extraction.
 
-Use `./launch.sh --verify-rom /path/to/archive.zip` to check a set. The authoritative manifest is `src/manifests.inc`. A supported game name does not mean every available revision of that game is supported.
+Use `./launch.sh --verify-rom /path/to/archive.zip` to check a set. The authoritative manifest is `core/src/manifests.inc`. A supported game name does not mean every available revision of that game is supported.
 
 ## Display
 
@@ -40,6 +40,6 @@ Machine data: `$XDG_DATA_HOME/HodgkinsStudios/CipherArcade/nvram` (default `~/.l
 | No X11 display | Launch from an X11/XWayland desktop session. |
 | No audio | Check the ALSA runtime, default device and desktop mixer. |
 | Controller not detected | Check Linux joystick device access, reconnect and remap. |
-| Prebuilt executable fails to start | Build from source on your Ubuntu release; keep the accompanying shared library beside the binary. |
+| Prebuilt executable fails to start | Build from source on your Ubuntu release; keep both accompanying shared libraries in the provided relative locations. |
 
 Save states, universal DIP-switch menus and standalone plugin systems are not part of the initial shared frontend.

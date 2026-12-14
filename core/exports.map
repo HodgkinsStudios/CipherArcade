@@ -1,0 +1,16 @@
+CIPHERARCADE_1 {
+    global:
+        ca_*;
+        extern "C++" {
+            arcade::games;
+            "arcade::games[abi:cxx11]";
+            arcade::verify*;
+            arcade::create*;
+            arcade::actionName*;
+            arcade::displayAspect*;
+            "typeinfo for arcade::Machine";
+            "typeinfo name for arcade::Machine";
+            "vtable for arcade::Machine";
+        };
+    local: *;
+};

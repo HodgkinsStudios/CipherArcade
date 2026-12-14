@@ -23,3 +23,7 @@ __pycache__/
 *.bin
 *.sav
 *.nvram
+
+/core/build*/
+/frontend/build*/
+/sdk/

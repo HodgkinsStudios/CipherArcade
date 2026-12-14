@@ -4,12 +4,12 @@ CipherArcade incorporates donor implementations with original third-party source
 
 | Component / reference | Location | License / attribution |
 | --- | --- | --- |
-| Rocket68 | `src/boards/saintdragon/thirdparty/rocket68` | MIT — Hassan Abedi; [license](src/boards/saintdragon/thirdparty/rocket68/LICENSE) |
-| Nuked OPM | `src/boards/saintdragon/thirdparty/nuked-opm` | LGPL-2.1-or-later — Nuke.YKT; [license](src/boards/saintdragon/thirdparty/nuked-opm/LICENSE) |
-| ymfm | Bubble Bobble and Rainbow Islands, with references in Pac-Mania | BSD-3-Clause — Aaron Giles; [Bubble Bobble notice](src/boards/bubblebobble/third_party/ymfm_focus/LICENSE), [Rainbow Islands notice](docs/donor_licenses/RainbowIslandsArcade/docs/YMFM_BSD3_NOTICE.txt) |
-| MAME-derived CPU/device portions and hardware references | Berzerk, Flicky, Galaga, Pac-Mania, Pole Position, Pole Position II, Professor Pac-Man, Rainbow Islands, Xevious and other donor source comments | BSD-3-Clause portions as identified by donor notices and source headers; [donor notices](docs/donor_licenses/) |
+| Rocket68 | `core/src/boards/saintdragon/thirdparty/rocket68` | MIT — Hassan Abedi; [license](core/src/boards/saintdragon/thirdparty/rocket68/LICENSE) |
+| Nuked OPM | `core/src/boards/saintdragon/thirdparty/nuked-opm` | LGPL-2.1-or-later — Nuke.YKT; [license](core/src/boards/saintdragon/thirdparty/nuked-opm/LICENSE) |
+| ymfm | Bubble Bobble and Rainbow Islands, with references in Pac-Mania | BSD-3-Clause — Aaron Giles; [Bubble Bobble notice](core/src/boards/bubblebobble/third_party/ymfm_focus/LICENSE), [Rainbow Islands notice](core/docs/donor_licenses/RainbowIslandsArcade/docs/YMFM_BSD3_NOTICE.txt) |
+| MAME-derived CPU/device portions and hardware references | Berzerk, Flicky, Galaga, Pac-Mania, Pole Position, Pole Position II, Professor Pac-Man, Rainbow Islands, Xevious and other donor source comments | BSD-3-Clause portions as identified by donor notices and source headers; [donor notices](core/docs/donor_licenses/) |
 
-The full available donor notice files and copyright terms are preserved in `docs/donor_licenses/`. Source-level attribution remains intact. The Saint Dragon donor notice describes its original build; this unified project ships the actual vendored source rather than fetching it during compilation. Consult donor notices for specific MAME contributors and source references. No MAME executable or runtime is required.
+The full available donor notice files and copyright terms are preserved in `core/docs/donor_licenses/`. Source-level attribution remains intact. The Saint Dragon donor notice describes its original build; this unified project ships the actual vendored source rather than fetching it during compilation. Consult donor notices for specific MAME contributors and source references. No MAME executable or runtime is required.
 
 System libraries (X11, libarchive, OpenSSL, ALSA and C/C++ runtimes) are provided by the operating system and retain their own licenses. Zenity or KDialog is a separately installed desktop application. CipherArcade does not vendor 7-Zip.
 

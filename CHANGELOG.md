@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — portable core separation
+
+- Build all 45 machine drivers and ROM verification as a versioned shared library with no desktop dependencies.
+- Add standalone core and frontend CMake projects, installed headers and a C ABI for independent clients.
+- Keep existing X11 functionality and donor implementations; move display-aspect and action-label metadata into the library.
+
 ## 0.1 — Initial release
 
 - Integrate 45 standalone arcade machine implementations into one native Linux application.

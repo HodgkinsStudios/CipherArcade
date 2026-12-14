@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <unistd.h>
 
-namespace pacman_core {
+namespace cipherarcade_frontend {
 namespace {
 // Values from ALSA's stable public enums. Keeping them local avoids requiring
 // development headers while libasound itself is resolved dynamically.
@@ -103,7 +103,7 @@ void AlsaAudioBackend::flush() {
     if (pcm_prepare_) pcm_prepare_(pcm_);
 }
 
-void AlsaAudioBackend::submit(const std::vector<s16>& samples,int rate,int channels) {
+void AlsaAudioBackend::submit(const std::vector<std::int16_t>& samples,int rate,int channels) {
     if (samples.empty()||rate<=0||rate>1000000||(channels!=1&&channels!=2)) return;
     submitted_source_samples_ += samples.size();
     if(resample_rate_!=rate){resample_sum_=resample_right_=resample_count_=0;resample_rate_=rate;}
@@ -113,7 +113,7 @@ void AlsaAudioBackend::submit(const std::vector<s16>& samples,int rate,int chann
         int remaining=48000;
         while(remaining){int n=std::min(remaining,rate-resample_count_);remaining-=n;
             resample_sum_+=int64_t(samples[i])*n;resample_right_+=int64_t(samples[i+channels-1])*n;resample_count_+=n;
-            if(resample_count_==rate){auto round=[rate](int64_t v){return static_cast<s16>(std::clamp((v>=0?v+rate/2:v-rate/2)/rate,int64_t(-32768),int64_t(32767)));};
+            if(resample_count_==rate){auto round=[rate](int64_t v){return static_cast<std::int16_t>(std::clamp((v>=0?v+rate/2:v-rate/2)/rate,int64_t(-32768),int64_t(32767)));};
                 host_buffer_.push_back(round(resample_sum_));host_buffer_.push_back(round(resample_right_));resample_sum_=resample_right_=resample_count_=0;}
         }
     }
@@ -126,22 +126,22 @@ void AlsaAudioBackend::submit(const std::vector<s16>& samples,int rate,int chann
         long written = pcm_writei_(pcm_, &host_buffer_[offset*2], remaining);
         if (written > 0) {
             offset += static_cast<std::size_t>(written);
-            submitted_host_frames_ += static_cast<u64>(written);
+            submitted_host_frames_ += static_cast<std::uint64_t>(written);
             continue;
         }
 
         if (written == -EAGAIN || written == 0) {
-            dropped_host_frames_ += static_cast<u64>(host_buffer_.size()/2 - offset);
+            dropped_host_frames_ += static_cast<std::uint64_t>(host_buffer_.size()/2 - offset);
             break;
         }
 
         const int recovered = pcm_recover_ ? pcm_recover_(pcm_, static_cast<int>(written), 1) : -1;
         if (recovered < 0) {
             if (pcm_prepare_) pcm_prepare_(pcm_);
-            dropped_host_frames_ += static_cast<u64>(host_buffer_.size()/2 - offset);
+            dropped_host_frames_ += static_cast<std::uint64_t>(host_buffer_.size()/2 - offset);
             break;
         }
     }
 }
 
-} // namespace pacman_core
+} // namespace cipherarcade_frontend

@@ -2,7 +2,7 @@
 
 **HodgkinsStudios · Version 0.1 · Ubuntu/Linux · C++17**
 
-CipherArcade is a native multi-arcade emulator that brings 45 dedicated arcade machine implementations into one application. Each machine retains its board-specific CPU, video, sound and timing implementation; the frontend provides common ROM loading, display, audio and input configuration. No MAME executable or runtime is required.
+CipherArcade is a native multi-arcade emulator that brings 45 dedicated arcade machine implementations into one reusable shared core library and a separate application. Each machine retains its board-specific CPU, video, sound and timing implementation; the core handles ROM loading and machine execution; the frontend provides display, host audio and input configuration. No MAME executable or runtime is required.
 
 | Supported titles | Automated integration | Maintainer gameplay testing |
 | :---: | :---: | :---: |
@@ -38,7 +38,19 @@ Install the ALSA runtime if it is not already present (`libasound2` on 22.04, `l
 ./launch.sh
 ```
 
-Alternatively, run `./build/CipherArcade`. The accompanying Nuked OPM shared library must remain beside the built executable. To install into a user-owned prefix, use `cmake --install build --prefix "$HOME/.local"`.
+Alternatively, run `./build/CipherArcade`. Precompiled portable packages use `bin/CipherArcade` and sibling `lib/`; `./launch.sh` accepts either layout. The accompanying `libcipherarcade_core.so.1` and Nuked OPM shared libraries must remain in their provided relative locations. To install into a user-owned prefix, use `cmake --install build --prefix "$HOME/.local"`.
+
+### Build the portable core only
+
+The complete 45-game backend is available independently of the desktop frontend. On Ubuntu install `build-essential cmake libarchive-dev libssl-dev` (no X11 development package needed).
+
+```bash
+cmake -S core -B build-core -DCMAKE_BUILD_TYPE=Release
+cmake --build build-core -j4
+cmake --install build-core --prefix "$PWD/sdk"
+```
+
+Build the desktop frontend against that SDK with `cmake -S frontend -B build-ui -DCMAKE_PREFIX_PATH="$PWD/sdk"`. See the [Core SDK guide](core/README.md) and [C API reference](core/docs/API.md). The C ABI is versioned independently of the application release; the C++ interface requires a compatible C++ toolchain.
 
 ### Load a game
 

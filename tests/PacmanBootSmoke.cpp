@@ -1,5 +1,5 @@
-#include "../src/boards/pacman/core/Emulator.h"
-#include "../src/boards/pacman/core/Timing.h"
+#include "../core/src/boards/pacman/core/Emulator.h"
+#include "../core/src/boards/pacman/core/Timing.h"
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>

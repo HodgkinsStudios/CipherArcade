@@ -8,7 +8,7 @@
 | Automated ZIP/7z and lifecycle tests | **45/45 PASS** |
 | Maintainer-reported physical gameplay testing | **45/45 tested** |
 
-**Scope:** one verified donor ROM set per title. The automated tests exercise loading, frame execution, audio generation and machine lifecycle; they do not certify cycle-perfect accuracy or every game mode. On December 13, 2026, the maintainer reported having played and tested every game in CP003. No per-title session logs, completion claims or detailed peripheral results were supplied, so the table records that report rather than claiming independent physical verification. No compatibility-affecting board or ROM manifest changes are intended for 0.1 release preparation.
+**Scope:** one verified donor ROM set per title. The automated tests exercise loading, frame execution, audio generation and machine lifecycle; they do not certify cycle-perfect accuracy or every game mode. On December 13, 2026, the maintainer reported having played and tested every game in CP003. No per-title session logs, completion claims or detailed peripheral results were supplied, so the table records that report rather than claiming independent physical verification. The CP005 library separation retains all original board implementations and ROM manifests byte-for-byte; see [CP005 results](validation/TEST_RESULTS_CP005.txt). Physical testing refers to CP003, not a new physical test of CP005.
 
 | Game | Internal ROM ID | Required chips | Automated | Maintainer gameplay | Notes |
 | --- | --- | ---: | --- | --- | --- |
@@ -60,7 +60,7 @@
 
 ## ROM identification
 
-The compiled database in [`src/manifests.inc`](../src/manifests.inc) contains canonical filenames, byte lengths and SHA-256 for every required chip. Use `--verify-rom` to confirm a set, regardless of filenames. Other regional revisions, clones, modified dumps and games outside this list are unsupported unless explicitly added. Required device firmware must be supplied by the user in the same archive. No ROM data is distributed.
+The compiled database in [`core/src/manifests.inc`](../core/src/manifests.inc) contains canonical filenames, byte lengths and SHA-256 for every required chip. Use `--verify-rom` to confirm a set, regardless of filenames. Other regional revisions, clones, modified dumps and games outside this list are unsupported unless explicitly added. Required device firmware must be supplied by the user in the same archive. No ROM data is distributed.
 
 ## Validation evidence
 

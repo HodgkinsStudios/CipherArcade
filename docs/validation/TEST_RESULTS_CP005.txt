@@ -1,0 +1,22 @@
+CipherArcade CP005 — portable shared core verification (2026-12-14)
+Baseline CP004 SHA-256: 3f346eaf1f1a6ed6f8c03bf53bf91edf0d863febc31d41fd678a51589de77eeb (local and Drive metadata match).
+Debian 13 Linux x86_64, GCC 14.2.0, CMake Release, no ROMs packaged.
+
+PASS complete root build: shared library + dynamically linked X11 executable.
+PASS independent core-only CMake configure/build/install; no X11 package lookup.
+PASS independent frontend CMake configure/build against standalone installed SDK.
+PASS independently built pure C example enumerates 45 titles and steps Galaga.
+PASS Python ctypes dynamic library load, ABI 1, 45 titles.
+PASS ELF SONAME libcipherarcade_core.so.1; core has no X11/ALSA/SDL/GTK dependency; only intended public C/C++ exports.
+PASS 3/3 ROM-free CTest (registry, version, API error/lifecycle checks).
+PASS 45/45 C ABI verified identification/load, wrong-game and bad-path rejection preserving active machine, frame/PCM view validation, reset, unload; 10/10 persistence round trips.
+PASS 45/45 C ABI tests from external plain C compiler linked to standalone core-only installation, including 10 persistence round trips.
+PASS 45/45 original C++ ZIP/7z/lifecycle tests, including 10 persistence round trips.
+PASS 45/45 renamed+extra, missing and modified ROM negative checks.
+PASS 45/45 virtual X11 startup tests.
+PASS X11 config/unassign/save/return, simulated chooser, load/reset/quit against independently linked frontend.
+PASS bare X11 and Openbox fullscreen/hover/Escape geometry; 320 samples without visible black clears.
+PASS original Pac-Man donor full-system regression, frame 780 hash B3BA7BC9963807BA.
+PASS all 972 board files plus original 5 ROM/registry files match CP004 byte-for-byte (paths moved).
+
+No new physical gameplay/peripheral testing; previous maintainer report is for CP003. The original Pac-Man white-box test requires canonical chip filenames (the private renamed fixture was reconstructed by verified hashes); the first noncanonical directory attempt did not load, corrected canonical fixture passed. No vendor changes. The portable C API supports serialized use; concurrent multi-instance safety has not been established. No per-game compile stripping, but expected game ID restriction is supported. Existing version 0.1 retained; ABI 1 is new. No GitHub edits or new license choice.

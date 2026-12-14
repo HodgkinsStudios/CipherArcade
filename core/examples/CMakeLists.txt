@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(CipherArcadeExample LANGUAGES C)
+find_package(CipherArcadeCore CONFIG REQUIRED)
+add_executable(CipherArcadeExample minimal.c)
+target_link_libraries(CipherArcadeExample PRIVATE CipherArcade::Core)

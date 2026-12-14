@@ -23,3 +23,11 @@ jobs:
         run: ctest --test-dir build --output-on-failure
       - name: Verify registry
         run: test "$(build/CipherArcade --list-games | wc -l)" -eq 45
+      - name: Install core and build independent C client
+        run: |
+          cmake --install build --prefix "$PWD/sdk"
+          cmake -S core/examples -B build-client -DCMAKE_PREFIX_PATH="$PWD/sdk"
+          cmake --build build-client
+          build-client/CipherArcadeExample --list
+      - name: Verify standalone core configuration
+        run: cmake -S core -B build-core -DCMAKE_DISABLE_FIND_PACKAGE_X11=TRUE

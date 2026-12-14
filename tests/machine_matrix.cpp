@@ -1,4 +1,4 @@
-#include "../src/arcade.hpp"
+#include <cipherarcade/arcade.hpp>
 #include <archive.h>
 #include <archive_entry.h>
 #include <filesystem>
