@@ -1,0 +1,16 @@
+#include "RomSet.h"
+#include <algorithm>
+#include <sstream>
+namespace board_mariobros {
+RomSet::RomSet():loaded_(false){}
+void RomSet::clear(){loaded_=false;source_.clear();files_.clear();}
+std::string RomSet::lower(const std::string&s){std::string o=s;for(std::size_t i=0;i<o.size();++i)if(o[i]>='A'&&o[i]<='Z')o[i]=static_cast<char>(o[i]-'A'+'a');return o;}
+u32 RomSet::crc32(const std::vector<u8>&d){u32 c=0xffffffffu;for(std::size_t i=0;i<d.size();++i){c^=d[i];for(int b=0;b<8;++b)c=(c>>1)^(0xedb88320u&(0u-(c&1u)));}return ~c;}
+bool RomSet::loadMemory(const std::vector<RomMemoryFile>& files,const std::string&label,std::string&error){clear();for(std::size_t i=0;i<files.size();++i){if(!files[i].name||(!files[i].data&&files[i].size)){error="Invalid embedded ROM entry";clear();return false;}RomFile f;f.name=files[i].name;f.data.assign(files[i].data,files[i].data+files[i].size);f.crc32=crc32(f.data);files_[lower(f.name)]=f;}loaded_=true;source_=label;error.clear();return true;}
+const RomFile* RomSet::find(const std::string&n)const{std::map<std::string,RomFile>::const_iterator it=files_.find(lower(n));return it==files_.end()?0:&it->second;}
+bool RomSet::validateMarioF(std::string&error)const{struct E{const char*n;std::size_t s;u32 c;};static const E e[]={
+{"tma1-c-4p_1.4p",0x0200,0x8187d286u},{"tma1-c-5p.5p",0x0020,0x58d86098u},{"tma1-c-6k_e.6k",0x1000,0x06b9ff85u},{"tma1-c-7c_f.7c",0x1000,0x4a63d96bu},{"tma1-c-7d_f.7d",0x2000,0xdcceb6c1u},{"tma1-c-7e_f.7e",0x2000,0x94fb60d6u},{"tma1-c-7f_f.7f",0x2000,0xc0c6e014u},{"tma1-v-3f.3f",0x1000,0x28b0c42cu},{"tma1-v-3j.3j",0x1000,0x0c8cc04du},{"tma1-v-7m.7m",0x1000,0x22b7372eu},{"tma1-v-7n.7n",0x1000,0x4f3a1f47u},{"tma1-v-7p.7p",0x1000,0x56be6ccdu},{"tma1-v-7s.7s",0x1000,0x56f1d613u},{"tma1-v-7t.7t",0x1000,0x641f0008u},{"tma1-v-7u.7u",0x1000,0x7baf5309u}};for(std::size_t i=0;i<sizeof(e)/sizeof(e[0]);++i){const RomFile*f=find(e[i].n);if(!f){error=std::string("Missing Mario Bros revision F ROM: ")+e[i].n;return false;}if(f->data.size()!=e[i].s||f->crc32!=e[i].c){std::ostringstream o;o<<e[i].n<<" failed size/CRC validation (size="<<f->data.size()<<", CRC=0x"<<std::hex<<f->crc32<<")";error=o.str();return false;}}error.clear();return true;}
+std::vector<u8> RomSet::assembledProgramROM()const{std::vector<u8>o(0x10000,0xff);struct P{const char*n;int a;int s;};static const P p[]={{"tma1-c-7f_f.7f",0x0000,0x2000},{"tma1-c-7e_f.7e",0x2000,0x2000},{"tma1-c-7d_f.7d",0x4000,0x2000},{"tma1-c-7c_f.7c",0xf000,0x1000}};for(std::size_t i=0;i<4;++i){const RomFile*f=find(p[i].n);if(!f||static_cast<int>(f->data.size())!=p[i].s)return std::vector<u8>();std::copy(f->data.begin(),f->data.end(),o.begin()+p[i].a);}return o;}
+std::vector<u8> RomSet::assembledCharROM()const{std::vector<u8>o;const RomFile*a=find("tma1-v-3f.3f"),*b=find("tma1-v-3j.3j");if(!a||!b)return o;o.insert(o.end(),a->data.begin(),a->data.end());o.insert(o.end(),b->data.begin(),b->data.end());return o;}
+std::vector<u8> RomSet::assembledSpriteROM()const{std::vector<u8>o;static const char*n[]={"tma1-v-7m.7m","tma1-v-7n.7n","tma1-v-7p.7p","tma1-v-7s.7s","tma1-v-7t.7t","tma1-v-7u.7u"};for(int i=0;i<6;++i){const RomFile*f=find(n[i]);if(!f)return std::vector<u8>();o.insert(o.end(),f->data.begin(),f->data.end());}return o;}
+}

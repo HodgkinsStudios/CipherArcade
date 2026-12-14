@@ -1,0 +1,366 @@
+#include "PacmanVideo.h"
+#include <algorithm>
+
+namespace board_jrpacman {
+
+namespace {
+u8 bitAt(const std::vector<u8>& data, std::size_t baseByte, int bitOffset) {
+    const std::size_t byteIndex = baseByte + static_cast<std::size_t>(bitOffset >> 3);
+    if (byteIndex >= data.size()) return 0;
+    const int bit = bitOffset & 7;
+    return (data[byteIndex] & static_cast<u8>(0x80u >> bit)) ? 1 : 0;
+}
+
+u32 argb(u8 r, u8 g, u8 b) {
+    return 0xFF000000u | (static_cast<u32>(r) << 16) |
+           (static_cast<u32>(g) << 8) | static_cast<u32>(b);
+}
+}
+
+PacmanVideo::PacmanVideo()
+    : flip_screen_(false), palette_bank_(false), colortable_bank_(false),
+      background_priority_(false), char_bank_(false), sprite_bank_(false),
+      scroll_(0), dirty_(true),
+      raw_framebuffer_(RawWidth * RawHeight, 0xFF000000u),
+      framebuffer_(NativeWidth * NativeHeight, 0xFF000000u) {
+    decoded_chars_.fill(0);
+    decoded_sprites_.fill(0);
+    pen_colors_.fill(0xFF000000u);
+    pen_opaque_.fill(0);
+    for (int col = 0; col < 36; ++col) {
+        for (int row = 0; row < 54; ++row) {
+            const std::size_t slot = static_cast<std::size_t>(col * 54 + row);
+            const int tile = tileIndexFor(col, row);
+            tile_index_lut_[slot] = static_cast<u16>(tile);
+            color_index_lut_[slot] = static_cast<u16>(tile < 1792 ? (tile & 0x1F) : (tile + 0x80));
+        }
+    }
+    reset();
+}
+
+void PacmanVideo::reset() {
+    flip_screen_ = false;
+    palette_bank_ = false;
+    colortable_bank_ = false;
+    background_priority_ = false;
+    char_bank_ = false;
+    sprite_bank_ = false;
+    scroll_ = 0;
+    dirty_ = true;
+    std::fill(raw_framebuffer_.begin(), raw_framebuffer_.end(), 0xFF000000u);
+    std::fill(framebuffer_.begin(), framebuffer_.end(), 0xFF000000u);
+    indirect_palette_.fill(0xFF000000u);
+    for (std::size_t i = 0; i < sprites_.size(); ++i) {
+        sprites_[i].code = 0;
+        sprites_[i].color = 0;
+        sprites_[i].x = 0;
+        sprites_[i].y = 0;
+        sprites_[i].flip_x = false;
+        sprites_[i].flip_y = false;
+    }
+    rebuildPalette();
+    rebuildColorLUT();
+}
+
+PacmanVideoStateSnapshot PacmanVideo::captureState() const {
+    PacmanVideoStateSnapshot s;
+    s.flip_screen = flip_screen_;
+    s.palette_bank = palette_bank_;
+    s.colortable_bank = colortable_bank_;
+    s.background_priority = background_priority_;
+    s.char_bank = char_bank_;
+    s.sprite_bank = sprite_bank_;
+    s.scroll = scroll_;
+    s.dirty = dirty_;
+    s.raw_framebuffer = raw_framebuffer_;
+    s.framebuffer = framebuffer_;
+    s.indirect_palette = indirect_palette_;
+    s.sprites = sprites_;
+    return s;
+}
+
+bool PacmanVideo::restoreState(const PacmanVideoStateSnapshot& s) {
+    if (s.raw_framebuffer.size() != raw_framebuffer_.size() ||
+        s.framebuffer.size() != framebuffer_.size()) return false;
+    flip_screen_ = s.flip_screen;
+    palette_bank_ = s.palette_bank;
+    colortable_bank_ = s.colortable_bank;
+    background_priority_ = s.background_priority;
+    char_bank_ = s.char_bank;
+    sprite_bank_ = s.sprite_bank;
+    scroll_ = s.scroll;
+    dirty_ = s.dirty;
+    raw_framebuffer_ = s.raw_framebuffer;
+    framebuffer_ = s.framebuffer;
+    indirect_palette_ = s.indirect_palette;
+    sprites_ = s.sprites;
+    return true;
+}
+
+void PacmanVideo::setGraphicsROM(const std::vector<u8>& data) {
+    gfx_rom_ = data;
+    rebuildDecodedGraphics();
+    dirty_ = true;
+}
+void PacmanVideo::setColorPROM(const std::vector<u8>& data) {
+    color_prom_ = data;
+    rebuildColorLUT();
+    dirty_ = true;
+}
+void PacmanVideo::setPalettePROM(const std::vector<u8>& data) {
+    palette_prom_ = data;
+    rebuildPalette();
+    rebuildColorLUT();
+    dirty_ = true;
+}
+
+void PacmanVideo::rebuildPalette() {
+    indirect_palette_.fill(0xFF000000u);
+    if (palette_prom_.size() < 32) return;
+    for (int i = 0; i < 32; ++i) {
+        const u8 p = palette_prom_[static_cast<std::size_t>(i)];
+        // Pac-family 1k/470/220 resistor ladder.  Jr. Pac-Man's two 4-bit
+        // palette PROMs are combined before arriving here.
+        const int r = 0x21 * ((p >> 0) & 1) + 0x47 * ((p >> 1) & 1) + 0x97 * ((p >> 2) & 1);
+        const int g = 0x21 * ((p >> 3) & 1) + 0x47 * ((p >> 4) & 1) + 0x97 * ((p >> 5) & 1);
+        const int b = 0x51 * ((p >> 6) & 1) + 0xAE * ((p >> 7) & 1);
+        indirect_palette_[static_cast<std::size_t>(i)] =
+            argb(static_cast<u8>(r), static_cast<u8>(g), static_cast<u8>(b));
+    }
+}
+
+void PacmanVideo::rebuildDecodedGraphics() {
+    decoded_chars_.fill(0);
+    decoded_sprites_.fill(0);
+    if (gfx_rom_.size() < 0x4000) return;
+
+    static const int charXoff[8] = {64,65,66,67,0,1,2,3};
+    for (int code = 0; code < 512; ++code) {
+        const int base = code * 16 * 8;
+        u8* out = &decoded_chars_[static_cast<std::size_t>(code) * 64u];
+        for (int y = 0; y < 8; ++y) {
+            for (int x = 0; x < 8; ++x) {
+                const int p0 = base + y * 8 + charXoff[x];
+                const int p1 = p0 + 4;
+                out[y * 8 + x] = static_cast<u8>((bitAt(gfx_rom_, 0x0000, p0) << 1) |
+                                                  bitAt(gfx_rom_, 0x0000, p1));
+            }
+        }
+    }
+
+    static const int spriteXoff[16] = {
+        64,65,66,67, 128,129,130,131,
+        192,193,194,195, 0,1,2,3
+    };
+    for (int code = 0; code < 128; ++code) {
+        const int base = code * 64 * 8;
+        u8* out = &decoded_sprites_[static_cast<std::size_t>(code) * 256u];
+        for (int y = 0; y < 16; ++y) {
+            const int yoff = y < 8 ? y * 8 : 32 * 8 + (y - 8) * 8;
+            for (int x = 0; x < 16; ++x) {
+                const int p0 = base + yoff + spriteXoff[x];
+                const int p1 = p0 + 4;
+                out[y * 16 + x] = static_cast<u8>((bitAt(gfx_rom_, 0x2000, p0) << 1) |
+                                                   bitAt(gfx_rom_, 0x2000, p1));
+            }
+        }
+    }
+}
+
+void PacmanVideo::rebuildColorLUT() {
+    pen_colors_.fill(0xFF000000u);
+    pen_opaque_.fill(0);
+    if (color_prom_.size() < 0x100) return;
+    for (int color = 0; color < 128; ++color) {
+        const unsigned lookupColor = static_cast<unsigned>(color) & 0x3Fu;
+        const unsigned paletteBase = (color & 0x40) ? 0x10u : 0u;
+        for (int pixel = 0; pixel < 4; ++pixel) {
+            const unsigned promIndex = (lookupColor << 2) | static_cast<unsigned>(pixel);
+            const u8 lookup = static_cast<u8>(color_prom_[promIndex] & 0x0Fu);
+            const std::size_t slot = static_cast<std::size_t>(color * 4 + pixel);
+            pen_colors_[slot] = indirect_palette_[paletteBase | lookup];
+            // MAME's transparent mask is derived from the unbanked lookup
+            // group, so lookup value zero stays transparent in either palette bank.
+            pen_opaque_[slot] = lookup != 0 ? 1 : 0;
+        }
+    }
+}
+
+int PacmanVideo::tileIndexFor(int col, int row) {
+    // Exact Jr. Pac-Man 36x54 tilemap mapper.  Represent col-2 in the six-bit
+    // address space so columns 0/1 behave like the unsigned mapper in hardware/MAME.
+    const int r = (row + 2) & 0x3F;
+    const int c = (col + 62) & 0x3F;
+    if (c & 0x20) {
+        if (r & 0x20) return 0x77F;
+        return r + (((c & 0x03) | 0x38) << 5);
+    }
+    return c + (r << 5);
+}
+
+u8 PacmanVideo::videoByte(int index, const std::array<u8,0x400>& lo,
+                          const std::array<u8,0x400>& hi) {
+    index &= 0x7FF;
+    return index < 0x400 ? lo[static_cast<std::size_t>(index)]
+                         : hi[static_cast<std::size_t>(index - 0x400)];
+}
+
+u8 PacmanVideo::charPixel(unsigned code, int x, int y) const {
+    if (gfx_rom_.size() < 0x4000 || code >= 512u || x < 0 || x >= 8 || y < 0 || y >= 8) return 0;
+    return decoded_chars_[static_cast<std::size_t>(code) * 64u +
+                          static_cast<std::size_t>(y * 8 + x)];
+}
+
+u8 PacmanVideo::spritePixel(unsigned code, int x, int y) const {
+    if (gfx_rom_.size() < 0x4000 || code >= 128u || x < 0 || x >= 16 || y < 0 || y >= 16) return 0;
+    return decoded_sprites_[static_cast<std::size_t>(code) * 256u +
+                            static_cast<std::size_t>(y * 16 + x)];
+}
+
+void PacmanVideo::drawBackgroundScanline(int rawY,
+                                         const std::array<u8,0x400>& lo,
+                                         const std::array<u8,0x400>& hi,
+                                         bool transparent) {
+    u32* dst = &raw_framebuffer_[static_cast<std::size_t>(rawY) * RawWidth];
+
+    // Tilemap flip is a global X/Y transform.  Scroll is applied to the 32
+    // center columns only; the two status columns on each side remain fixed.
+    const int logicalY = flip_screen_ ? (RawHeight - 1 - rawY) : rawY;
+    for (int rawBlock = 0; rawBlock < 36; ++rawBlock) {
+        const int col = flip_screen_ ? (35 - rawBlock) : rawBlock;
+        int sourceY = logicalY;
+        if (col >= 2 && col < 34) {
+            sourceY += static_cast<int>(scroll_);
+            // raw Y <= 223 and scroll <= 255, so a single subtract is the exact
+            // modulo-432 result and avoids integer division in the raster loop.
+            if (sourceY >= 54 * 8) sourceY -= 54 * 8;
+        }
+        const int row = sourceY >> 3;
+        const int py = sourceY & 7;
+        const std::size_t mapSlot = static_cast<std::size_t>(col * 54 + row);
+        const int tileIndex = tile_index_lut_[mapSlot];
+        const int colorIndex = color_index_lut_[mapSlot];
+        const unsigned code = static_cast<unsigned>(videoByte(tileIndex, lo, hi)) |
+                              (char_bank_ ? 0x100u : 0u);
+        const u8 color = static_cast<u8>((videoByte(colorIndex, lo, hi) & 0x1Fu) |
+                                         (colortable_bank_ ? 0x20u : 0u) |
+                                         (palette_bank_ ? 0x40u : 0u));
+        const u8* pixels = &decoded_chars_[static_cast<std::size_t>(code) * 64u +
+                                           static_cast<std::size_t>(py * 8)];
+        const u32* colors = &pen_colors_[static_cast<std::size_t>(color) * 4u];
+        const u8* opaque = &pen_opaque_[static_cast<std::size_t>(color) * 4u];
+        const int x0 = rawBlock * 8;
+        if (!flip_screen_) {
+            for (int px = 0; px < 8; ++px) {
+                const u8 p = pixels[px];
+                if (!transparent || opaque[p]) dst[x0 + px] = colors[p];
+            }
+        } else {
+            for (int px = 0; px < 8; ++px) {
+                const u8 p = pixels[7 - px];
+                if (!transparent || opaque[p]) dst[x0 + px] = colors[p];
+            }
+        }
+    }
+}
+
+void PacmanVideo::drawSpriteScanline(int slot, int rawY,
+                                     const std::array<u8, 0x10>& spriteRam,
+                                     const std::array<u8, 0x10>& spriteCoords, bool firstGroup) {
+    const int offs = slot * 2;
+    const u8 attr = spriteRam[static_cast<std::size_t>(offs)];
+    const u8 color = static_cast<u8>((spriteRam[static_cast<std::size_t>(offs + 1)] & 0x1F) |
+                                     (colortable_bank_ ? 0x20u : 0u) |
+                                     (palette_bank_ ? 0x40u : 0u));
+    const unsigned code = static_cast<unsigned>(attr >> 2) | (sprite_bank_ ? 0x40u : 0u);
+    const bool fx = (attr & 0x01) != 0;
+    const bool fy = (attr & 0x02) != 0;
+    const int sx = 272 - static_cast<int>(spriteCoords[static_cast<std::size_t>(offs + 1)]);
+    int sy = static_cast<int>(spriteCoords[static_cast<std::size_t>(offs)]) - 31;
+    if (firstGroup) sy += 1; // MAME's Pac-Man-family xoffsethack (raw Y before ROT90)
+
+    SpriteState& state = sprites_[static_cast<std::size_t>(slot)];
+    state.code = static_cast<u8>(code);
+    state.color = color;
+    state.x = sx;
+    state.y = sy;
+    state.flip_x = fx;
+    state.flip_y = fy;
+
+    const int py = rawY - sy;
+    if (py < 0 || py >= 16) return;
+    const int sampleY = fy ? (15 - py) : py;
+    const u8* spriteLine = &decoded_sprites_[static_cast<std::size_t>(code) * 256u +
+                                             static_cast<std::size_t>(sampleY * 16)];
+    const u32* colors = &pen_colors_[static_cast<std::size_t>(color) * 4u];
+    const u8* opaque = &pen_opaque_[static_cast<std::size_t>(color) * 4u];
+    u32* dst = &raw_framebuffer_[static_cast<std::size_t>(rawY) * RawWidth];
+    const int origins[2] = {sx, sx - 256};
+    for (int wrap = 0; wrap < 2; ++wrap) {
+        const int ox = origins[wrap];
+        // Intersect the 16-pixel sprite span with MAME's raw X clip rectangle
+        // once per wrapped copy instead of testing the clip on every pixel.
+        const int first = std::max(0, 16 - ox);
+        const int last = std::min(16, 272 - ox);
+        if (first >= last) continue;
+        for (int px = first; px < last; ++px) {
+            const int sampleX = fx ? (15 - px) : px;
+            const u8 p = spriteLine[sampleX];
+            if (opaque[p]) dst[ox + px] = colors[p];
+        }
+    }
+}
+
+void PacmanVideo::rotateRawToDisplay() {
+    // ROT90 output.  Iterate destination rows so framebuffer writes are
+    // contiguous (reverse order within each row); this is substantially more
+    // cache-friendly than the old strided destination writes.
+    for (int x = 0; x < RawWidth; ++x) {
+        u32* dst = &framebuffer_[static_cast<std::size_t>(x) * NativeWidth];
+        const u32* src = &raw_framebuffer_[static_cast<std::size_t>(x)];
+        for (int y = 0; y < RawHeight; ++y) {
+            dst[RawHeight - 1 - y] = *src;
+            src += RawWidth;
+        }
+    }
+}
+
+void PacmanVideo::renderScanline(int rawY,
+                                 const std::array<u8, 0x400>& videoRamLo,
+                                 const std::array<u8, 0x400>& videoRamHi,
+                                 const std::array<u8, 0x10>& spriteRam,
+                                 const std::array<u8, 0x10>& spriteCoords) {
+    if (rawY < 0 || rawY >= RawHeight) return;
+
+    if (background_priority_) {
+        // Priority mode: black base -> sprites -> transparent tilemap.
+        std::fill(raw_framebuffer_.begin() + static_cast<std::size_t>(rawY) * RawWidth,
+                  raw_framebuffer_.begin() + static_cast<std::size_t>(rawY + 1) * RawWidth,
+                  pen_colors_[0]);
+        for (int slot = 7; slot >= 3; --slot) drawSpriteScanline(slot, rawY, spriteRam, spriteCoords, false);
+        for (int slot = 2; slot >= 0; --slot) drawSpriteScanline(slot, rawY, spriteRam, spriteCoords, true);
+        drawBackgroundScanline(rawY, videoRamLo, videoRamHi, true);
+    } else {
+        // Normal mode: opaque tilemap -> sprites.
+        drawBackgroundScanline(rawY, videoRamLo, videoRamHi, false);
+        for (int slot = 7; slot >= 3; --slot) drawSpriteScanline(slot, rawY, spriteRam, spriteCoords, false);
+        for (int slot = 2; slot >= 0; --slot) drawSpriteScanline(slot, rawY, spriteRam, spriteCoords, true);
+    }
+    dirty_ = true;
+}
+
+void PacmanVideo::finishFrame() {
+    rotateRawToDisplay();
+    dirty_ = false;
+}
+
+void PacmanVideo::render(const std::array<u8, 0x400>& videoRamLo,
+                         const std::array<u8, 0x400>& videoRamHi,
+                         const std::array<u8, 0x10>& spriteRam,
+                         const std::array<u8, 0x10>& spriteCoords) {
+    for (int y = 0; y < RawHeight; ++y)
+        renderScanline(y, videoRamLo, videoRamHi, spriteRam, spriteCoords);
+    finishFrame();
+}
+
+} // namespace board_jrpacman

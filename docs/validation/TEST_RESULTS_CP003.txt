@@ -1,0 +1,173 @@
+CP003 final regression results
+CP002 source archive SHA-256: 9b38b2e3b6391e3782e2734a4bec158abd02b9196debfc70f7f83e5c54bf7f33
+Fresh out-of-tree Release build PASS
+Internal ctest changing into directory: /tmp/cipher_cp003_build
+Test project /tmp/cipher_cp003_build
+    Start 1: list_games
+1/1 Test #1: list_games .......................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+
+False 0 Black startup, Escape before loading and native chooser bridge while fullscreen: PASS (mock chooser)
+160 running-frame menu samples: no visible black clears
+System selection, exclusive mode, hover/reveal/dropdown, Escape (including repeat and capture), window geometry restoration: PASS (bare X11)
+ 
+True 0 Black startup, Escape before loading and native chooser bridge while fullscreen: PASS (mock chooser)
+160 running-frame menu samples: no visible black clears
+System selection, exclusive mode, hover/reveal/dropdown, Escape (including repeat and capture), window geometry restoration: PASS (EWMH WM)
+ 
+Original X11Smoke: PASS menu, input, save, chooser (mock), load, reset, quit.
+
+Pac-Man full-system integration smoke test: PASS
+  attract_frame=780
+  attract_hash=B3BA7BC9963807BA
+  machine_cycles_at_attract=39536649
+  instructions_at_attract=5196855
+  watchdog_writes=1543
+  gameplay_audio_nonzero_samples=188225
+  ai_step_instructions_to_frame1=6951
+
+berzerk PASS chips=8 persistence=1
+bubblebobble PASS chips=18 persistence=0
+burgertime PASS chips=15 persistence=0
+centipede PASS chips=7 persistence=1
+digdug PASS chips=19 persistence=0
+digdugii PASS chips=10 persistence=0
+dokidokipenguinland PASS chips=3 persistence=0
+donkeykong PASS chips=15 persistence=0
+donkeykong3 PASS chips=16 persistence=0
+elevatoraction PASS chips=20 persistence=0
+flicky PASS chips=12 persistence=0
+frogger PASS chips=9 persistence=0
+galaga PASS chips=16 persistence=0
+galaxian PASS chips=8 persistence=0
+jrpacman PASS chips=12 persistence=0
+jungler PASS chips=12 persistence=0
+kingballoon PASS chips=10 persistence=0
+kungfumaster PASS chips=28 persistence=0
+mappy PASS chips=11 persistence=0
+mariobros PASS chips=15 persistence=0
+millipede PASS chips=7 persistence=1
+missilecommand PASS chips=7 persistence=0
+mrdo PASS chips=14 persistence=0
+mspacman PASS chips=13 persistence=0
+naughtymouse PASS chips=16 persistence=0
+pacland PASS chips=19 persistence=0
+pacpal PASS chips=10 persistence=0
+pacman PASS chips=10 persistence=0
+pacmanplus PASS chips=10 persistence=0
+pacmania PASS chips=13 persistence=1
+pengo PASS chips=14 persistence=0
+poleposition PASS chips=43 persistence=1
+polepositionii PASS chips=48 persistence=1
+professorpacman PASS chips=33 persistence=0
+qbert PASS chips=11 persistence=1
+qix PASS chips=16 persistence=1
+rainbowislands PASS chips=11 persistence=0
+saintdragon PASS chips=22 persistence=0
+scramble PASS chips=14 persistence=0
+spaceinvaders PASS chips=4 persistence=0
+spectar PASS chips=7 persistence=0
+superpacman PASS chips=9 persistence=0
+tapper PASS chips=19 persistence=1
+tetris PASS chips=2 persistence=1
+xevious PASS chips=29 persistence=0
+45/45 machine matrix PASS
+
+berzerk renamed+extra=True missing=True modified=True
+bubblebobble renamed+extra=True missing=True modified=True
+burgertime renamed+extra=True missing=True modified=True
+centipede renamed+extra=True missing=True modified=True
+digdug renamed+extra=True missing=True modified=True
+digdugii renamed+extra=True missing=True modified=True
+dokidokipenguinland renamed+extra=True missing=True modified=True
+donkeykong renamed+extra=True missing=True modified=True
+donkeykong3 renamed+extra=True missing=True modified=True
+elevatoraction renamed+extra=True missing=True modified=True
+flicky renamed+extra=True missing=True modified=True
+frogger renamed+extra=True missing=True modified=True
+galaga renamed+extra=True missing=True modified=True
+galaxian renamed+extra=True missing=True modified=True
+jrpacman renamed+extra=True missing=True modified=True
+jungler renamed+extra=True missing=True modified=True
+kingballoon renamed+extra=True missing=True modified=True
+kungfumaster renamed+extra=True missing=True modified=True
+mappy renamed+extra=True missing=True modified=True
+mariobros renamed+extra=True missing=True modified=True
+millipede renamed+extra=True missing=True modified=True
+missilecommand renamed+extra=True missing=True modified=True
+mrdo renamed+extra=True missing=True modified=True
+mspacman renamed+extra=True missing=True modified=True
+naughtymouse renamed+extra=True missing=True modified=True
+pacland renamed+extra=True missing=True modified=True
+pacman renamed+extra=True missing=True modified=True
+pacmania renamed+extra=True missing=True modified=True
+pacmanplus renamed+extra=True missing=True modified=True
+pacpal renamed+extra=True missing=True modified=True
+pengo renamed+extra=True missing=True modified=True
+poleposition renamed+extra=True missing=True modified=True
+polepositionii renamed+extra=True missing=True modified=True
+professorpacman renamed+extra=True missing=True modified=True
+qbert renamed+extra=True missing=True modified=True
+qix renamed+extra=True missing=True modified=True
+rainbowislands renamed+extra=True missing=True modified=True
+saintdragon renamed+extra=True missing=True modified=True
+scramble renamed+extra=True missing=True modified=True
+spaceinvaders renamed+extra=True missing=True modified=True
+spectar renamed+extra=True missing=True modified=True
+superpacman renamed+extra=True missing=True modified=True
+tapper renamed+extra=True missing=True modified=True
+tetris renamed+extra=True missing=True modified=True
+xevious renamed+extra=True missing=True modified=True
+45 /45 all checks PASS
+
+All 45 virtual X11 game-window launches:
+bubblebobble PASS
+burgertime PASS
+berzerk PASS
+digdug PASS
+digdugii PASS
+centipede PASS
+donkeykong3 PASS
+donkeykong PASS
+dokidokipenguinland PASS
+frogger PASS
+flicky PASS
+elevatoraction PASS
+jrpacman PASS
+galaxian PASS
+galaga PASS
+jungler PASS
+kingballoon PASS
+kungfumaster PASS
+mappy PASS
+mariobros PASS
+millipede PASS
+missilecommand PASS
+mrdo PASS
+mspacman PASS
+naughtymouse PASS
+pacland PASS
+pacpal PASS
+pacman PASS
+pacmanplus PASS
+pacmania PASS
+pengo PASS
+poleposition PASS
+polepositionii PASS
+professorpacman PASS
+qbert PASS
+qix PASS
+rainbowislands PASS
+saintdragon PASS
+scramble PASS
+spaceinvaders PASS
+superpacman PASS
+spectar PASS
+tapper PASS
+tetris PASS
+xevious PASS
+
+980 non-frontend source entries byte-identical to CP002.

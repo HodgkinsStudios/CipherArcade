@@ -1,0 +1,341 @@
+CP002 all 45 headless tests: final build
+==== berzerk.zip
+berzerk verified
+frames=1200 pixels=57344 distinct_frames=14 audio_samples=3863347 nonzero=668297 rate=192000 channels=1 hz=59.6374
+EXIT=0
+==== bubblebobble.zip
+bubblebobble verified
+frames=1200 pixels=57344 distinct_frames=25 audio_samples=973209 nonzero=461860 rate=48000 channels=1 hz=59.1856
+EXIT=0
+==== burgertime.zip
+burgertime verified
+frames=1200 pixels=57600 distinct_frames=17 audio_samples=4010803 nonzero=1437436 rate=192000 channels=1 hz=57.4449
+EXIT=0
+==== centipede.zip
+centipede verified
+frames=1200 pixels=61440 distinct_frames=40 audio_samples=3840000 nonzero=2566973 rate=192000 channels=1 hz=60
+EXIT=0
+==== digdug.zip
+digdug verified
+frames=1200 pixels=64512 distinct_frames=26 audio_samples=3801600 nonzero=1124997 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== digdugii.zip
+digdugii verified
+frames=1200 pixels=64512 distinct_frames=27 audio_samples=3801600 nonzero=1139573 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== dokidokipenguinland.zip
+dokidokipenguinland verified
+frames=1200 pixels=60480 distinct_frames=38 audio_samples=3844951 nonzero=1555132 rate=192000 channels=1 hz=59.9227
+EXIT=0
+==== donkeykong.zip
+donkeykong verified
+frames=1200 pixels=57344 distinct_frames=21 audio_samples=3801600 nonzero=3791468 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== donkeykong3.zip
+donkeykong3 verified
+frames=1200 pixels=57344 distinct_frames=16 audio_samples=3801600 nonzero=3798644 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== elevatoraction.zip
+elevatoraction verified
+frames=1200 pixels=57344 distinct_frames=31 audio_samples=3801600 nonzero=836197 rate=192000 channels=1 hz=59.1856
+EXIT=0
+==== flicky.zip
+flicky verified
+frames=1200 pixels=114688 distinct_frames=38 audio_samples=3833856 nonzero=1031695 rate=192000 channels=1 hz=60.0962
+EXIT=0
+==== frogger.zip
+frogger verified
+frames=1200 pixels=57344 distinct_frames=39 audio_samples=3801600 nonzero=1248179 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== galaga.zip
+galaga verified
+frames=1200 pixels=64512 distinct_frames=37 audio_samples=3801600 nonzero=520906 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== galaxian.zip
+galaxian verified
+frames=1200 pixels=172032 distinct_frames=38 audio_samples=3801600 nonzero=1430979 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== jrpacman.zip
+jrpacman verified
+frames=1200 pixels=64512 distinct_frames=28 audio_samples=3801600 nonzero=1221126 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== jungler.zip
+jungler verified
+frames=1200 pixels=64512 distinct_frames=19 audio_samples=950399 nonzero=27804 rate=48000 channels=1 hz=60.6061
+EXIT=0
+==== kingballoon.zip
+kingballoon verified
+frames=1200 pixels=57344 distinct_frames=34 audio_samples=3801312 nonzero=1259270 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== kungfumaster.zip
+kungfumaster verified
+frames=1200 pixels=65536 distinct_frames=30 audio_samples=4089600 nonzero=1351063 rate=192000 channels=1 hz=56.338
+EXIT=0
+==== mappy.zip
+mappy verified
+frames=1200 pixels=64512 distinct_frames=35 audio_samples=3801600 nonzero=1025780 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== mariobros.zip
+mariobros verified
+frames=1200 pixels=57344 distinct_frames=40 audio_samples=3892838 nonzero=1281571 rate=192000 channels=1 hz=59.1856
+EXIT=0
+==== millipede.zip
+millipede verified
+frames=1200 pixels=61440 distinct_frames=39 audio_samples=961828 nonzero=340459 rate=48000 channels=1 hz=59.8859
+EXIT=0
+==== missilecommand.zip
+missilecommand verified
+frames=1200 pixels=59136 distinct_frames=38 audio_samples=3774873 nonzero=1245703 rate=192000 channels=1 hz=61.0352
+EXIT=0
+==== mrdo.zip
+mrdo verified
+frames=1200 pixels=46080 distinct_frames=31 audio_samples=3843171 nonzero=1382473 rate=192000 channels=1 hz=59.9432
+EXIT=0
+==== mspacman.zip
+mspacman verified
+frames=1200 pixels=64512 distinct_frames=32 audio_samples=3801600 nonzero=1209793 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== naughtymouse.zip
+naughtymouse verified
+frames=1200 pixels=64512 distinct_frames=26 audio_samples=3801600 nonzero=1103091 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== pacland.zip
+pacland verified
+frames=1200 pixels=64512 distinct_frames=29 audio_samples=3801600 nonzero=503853 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== pacman.zip
+pacman verified
+frames=1200 pixels=64512 distinct_frames=27 audio_samples=3801600 nonzero=1214983 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== pacmania.zip
+pacmania verified
+frames=1200 pixels=64512 distinct_frames=29 audio_samples=7603200 nonzero=3503174 rate=192000 channels=2 hz=60.6061
+EXIT=0
+==== pacmanplus.zip
+pacmanplus verified
+frames=1200 pixels=64512 distinct_frames=27 audio_samples=3801600 nonzero=1203199 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== pacpal.zip
+pacpal verified
+frames=1200 pixels=64512 distinct_frames=31 audio_samples=3801600 nonzero=1014196 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== pengo.zip
+pengo verified
+frames=1200 pixels=64512 distinct_frames=29 audio_samples=3801600 nonzero=1037141 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== poleposition.zip
+poleposition verified
+frames=1200 pixels=57344 distinct_frames=27 audio_samples=7603200 nonzero=3169525 rate=192000 channels=2 hz=60.6061
+EXIT=0
+==== polepositionii.zip
+polepositionii verified
+frames=1200 pixels=57344 distinct_frames=21 audio_samples=7603200 nonzero=1325955 rate=192000 channels=2 hz=60.6061
+EXIT=0
+==== professorpacman.zip
+professorpacman verified
+frames=1200 pixels=84480 distinct_frames=32 audio_samples=7692220 nonzero=308226 rate=192000 channels=2 hz=60.0544
+EXIT=0
+==== qbert.zip
+qbert verified
+frames=1200 pixels=61440 distinct_frames=25 audio_samples=3751280 nonzero=2903733 rate=192000 channels=1 hz=61.419
+EXIT=0
+==== qix.zip
+qix verified
+frames=1200 pixels=65536 distinct_frames=2 audio_samples=4126187 nonzero=4078 rate=192000 channels=1 hz=55.8385
+EXIT=0
+==== rainbowislands.zip
+rainbowislands verified
+frames=1200 pixels=71680 distinct_frames=17 audio_samples=1250000 nonzero=509306 rate=62500 channels=1 hz=60
+EXIT=0
+==== saintdragon.zip
+saintdragon verified
+frames=1200 pixels=57344 distinct_frames=37 audio_samples=8200550 nonzero=7086542 rate=192000 channels=2 hz=56.1914
+EXIT=0
+==== scramble.zip
+scramble verified
+frames=1200 pixels=57344 distinct_frames=28 audio_samples=3801600 nonzero=1179788 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== spaceinvaders.zip
+spaceinvaders verified
+frames=1200 pixels=58240 distinct_frames=31 audio_samples=3869071 nonzero=82988 rate=192000 channels=1 hz=59.542
+EXIT=0
+==== spectar.zip
+spectar verified
+frames=1200 pixels=65536 distinct_frames=20 audio_samples=3840204 nonzero=17619 rate=192000 channels=1 hz=59.9968
+EXIT=0
+==== superpacman.zip
+superpacman verified
+frames=1200 pixels=64512 distinct_frames=30 audio_samples=3801600 nonzero=2031173 rate=192000 channels=1 hz=60.6061
+EXIT=0
+==== tapper.zip
+tapper verified
+frames=1200 pixels=245760 distinct_frames=26 audio_samples=15360000 nonzero=2043628 rate=192000 channels=2 hz=30
+EXIT=0
+==== tetris.zip
+tetris verified
+frames=1200 pixels=80640 distinct_frames=31 audio_samples=3844950 nonzero=619972 rate=192000 channels=1 hz=59.9227
+EXIT=0
+==== xevious.zip
+xevious verified
+frames=1200 pixels=64512 distinct_frames=39 audio_samples=3801600 nonzero=1035775 rate=192000 channels=1 hz=60.6061
+EXIT=0
+
+Lifecycle matrix:
+berzerk PASS chips=8 persistence=1
+bubblebobble PASS chips=18 persistence=0
+burgertime PASS chips=15 persistence=0
+centipede PASS chips=7 persistence=1
+digdug PASS chips=19 persistence=0
+digdugii PASS chips=10 persistence=0
+dokidokipenguinland PASS chips=3 persistence=0
+donkeykong PASS chips=15 persistence=0
+donkeykong3 PASS chips=16 persistence=0
+elevatoraction PASS chips=20 persistence=0
+flicky PASS chips=12 persistence=0
+frogger PASS chips=9 persistence=0
+galaga PASS chips=16 persistence=0
+galaxian PASS chips=8 persistence=0
+jrpacman PASS chips=12 persistence=0
+jungler PASS chips=12 persistence=0
+kingballoon PASS chips=10 persistence=0
+kungfumaster PASS chips=28 persistence=0
+mappy PASS chips=11 persistence=0
+mariobros PASS chips=15 persistence=0
+millipede PASS chips=7 persistence=1
+missilecommand PASS chips=7 persistence=0
+mrdo PASS chips=14 persistence=0
+mspacman PASS chips=13 persistence=0
+naughtymouse PASS chips=16 persistence=0
+pacland PASS chips=19 persistence=0
+pacpal PASS chips=10 persistence=0
+pacman PASS chips=10 persistence=0
+pacmanplus PASS chips=10 persistence=0
+pacmania PASS chips=13 persistence=1
+pengo PASS chips=14 persistence=0
+poleposition PASS chips=43 persistence=1
+polepositionii PASS chips=48 persistence=1
+professorpacman PASS chips=33 persistence=0
+qbert PASS chips=11 persistence=1
+qix PASS chips=16 persistence=1
+rainbowislands PASS chips=11 persistence=0
+saintdragon PASS chips=22 persistence=0
+scramble PASS chips=14 persistence=0
+spaceinvaders PASS chips=4 persistence=0
+spectar PASS chips=7 persistence=0
+superpacman PASS chips=9 persistence=0
+tapper PASS chips=19 persistence=1
+tetris PASS chips=2 persistence=1
+xevious PASS chips=29 persistence=0
+45/45 machine matrix PASS
+
+Negative / positive ROM tests:
+berzerk renamed+extra=True missing=True modified=True
+bubblebobble renamed+extra=True missing=True modified=True
+burgertime renamed+extra=True missing=True modified=True
+centipede renamed+extra=True missing=True modified=True
+digdug renamed+extra=True missing=True modified=True
+digdugii renamed+extra=True missing=True modified=True
+dokidokipenguinland renamed+extra=True missing=True modified=True
+donkeykong renamed+extra=True missing=True modified=True
+donkeykong3 renamed+extra=True missing=True modified=True
+elevatoraction renamed+extra=True missing=True modified=True
+flicky renamed+extra=True missing=True modified=True
+frogger renamed+extra=True missing=True modified=True
+galaga renamed+extra=True missing=True modified=True
+galaxian renamed+extra=True missing=True modified=True
+jrpacman renamed+extra=True missing=True modified=True
+jungler renamed+extra=True missing=True modified=True
+kingballoon renamed+extra=True missing=True modified=True
+kungfumaster renamed+extra=True missing=True modified=True
+mappy renamed+extra=True missing=True modified=True
+mariobros renamed+extra=True missing=True modified=True
+millipede renamed+extra=True missing=True modified=True
+missilecommand renamed+extra=True missing=True modified=True
+mrdo renamed+extra=True missing=True modified=True
+mspacman renamed+extra=True missing=True modified=True
+naughtymouse renamed+extra=True missing=True modified=True
+pacland renamed+extra=True missing=True modified=True
+pacman renamed+extra=True missing=True modified=True
+pacmania renamed+extra=True missing=True modified=True
+pacmanplus renamed+extra=True missing=True modified=True
+pacpal renamed+extra=True missing=True modified=True
+pengo renamed+extra=True missing=True modified=True
+poleposition renamed+extra=True missing=True modified=True
+polepositionii renamed+extra=True missing=True modified=True
+professorpacman renamed+extra=True missing=True modified=True
+qbert renamed+extra=True missing=True modified=True
+qix renamed+extra=True missing=True modified=True
+rainbowislands renamed+extra=True missing=True modified=True
+saintdragon renamed+extra=True missing=True modified=True
+scramble renamed+extra=True missing=True modified=True
+spaceinvaders renamed+extra=True missing=True modified=True
+spectar renamed+extra=True missing=True modified=True
+superpacman renamed+extra=True missing=True modified=True
+tapper renamed+extra=True missing=True modified=True
+tetris renamed+extra=True missing=True modified=True
+xevious renamed+extra=True missing=True modified=True
+45 /45 all checks PASS
+
+Pac-Man original smoke:
+Pac-Man full-system integration smoke test: PASS
+  attract_frame=780
+  attract_hash=B3BA7BC9963807BA
+  machine_cycles_at_attract=39536649
+  instructions_at_attract=5196855
+  watchdog_writes=1543
+  gameplay_audio_nonzero_samples=188225
+  ai_step_instructions_to_frame1=6951
+
+Virtual X11 smoke:
+X11 menu, config, unassign/save/return, chooser invocation, game load, reset and quit: PASS (mock chooser, virtual display)
+CTest list_games PASS
+Binary full-chip sequence scan: 616 distinct chips, no matches.
+
+All-game virtual X11 startup and live-window smoke: 45/45 PASS (brief window operation, no physical or visual correctness assertion).
+berzerk PASS
+bubblebobble PASS
+burgertime PASS
+centipede PASS
+digdug PASS
+digdugii PASS
+dokidokipenguinland PASS
+donkeykong PASS
+donkeykong3 PASS
+elevatoraction PASS
+flicky PASS
+frogger PASS
+galaga PASS
+galaxian PASS
+jrpacman PASS
+jungler PASS
+kingballoon PASS
+kungfumaster PASS
+mappy PASS
+mariobros PASS
+millipede PASS
+missilecommand PASS
+mrdo PASS
+mspacman PASS
+naughtymouse PASS
+pacland PASS
+pacman PASS
+pacmania PASS
+pacmanplus PASS
+pacpal PASS
+pengo PASS
+poleposition PASS
+polepositionii PASS
+professorpacman PASS
+qbert PASS
+qix PASS
+rainbowislands PASS
+saintdragon PASS
+scramble PASS
+spaceinvaders PASS
+spectar PASS
+superpacman PASS
+tapper PASS
+tetris PASS
+xevious PASS
+
+Independent clean source-only directory CMake Release build (no original ROM inputs): PASS. CTest in clean build: PASS. Source and CMake compared identical to development build.
