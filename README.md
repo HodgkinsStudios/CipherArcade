@@ -1,6 +1,9 @@
-# CipherArcade
+<h1 align="center">CipherArcade</h1>
+<p align="center"><strong>Multi-board arcade emulation for Linux</strong></p>
+<p align="center">HodgkinsStudios · Version 0.1 · C++17 · Native X11 frontend · C ABI 1</p>
+<p align="center"><a href="https://github.com/HodgkinsStudios/CipherArcade/releases">Releases</a> · <a href="docs/COMPATIBILITY.md">Compatibility</a> · <a href="docs/USER_GUIDE.md">User guide</a> · <a href="core/README.md">Core SDK</a></p>
 
-**HodgkinsStudios · Version 0.1 · Ubuntu/Linux · C++17**
+## Overview
 
 CipherArcade is a native multi-arcade emulator that brings 45 dedicated arcade machine implementations into one reusable shared core library and a separate application. Each machine retains its board-specific CPU, video, sound and timing implementation; the core handles ROM loading and machine execution; the frontend provides display, host audio and input configuration. No MAME executable or runtime is required.
 
@@ -12,7 +15,7 @@ See the [compatibility list](docs/COMPATIBILITY.md) for supported games, ROM req
 
 **Platform support:** Linux (available), Windows and macOS (coming soon).
 
-## Features
+## Features and hardware support
 
 - ZIP and 7z archives, verified by SHA-256 of individual ROM chips rather than filenames.
 - Native X11 frontend with a desktop file chooser, reset and quit.
@@ -98,6 +101,9 @@ A ROM directory may also be supplied on the command line. The headless mode is a
 | [User guide](docs/USER_GUIDE.md) | Controls, display, persistence and troubleshooting |
 | [Architecture](docs/ARCHITECTURE.md) | Machine drivers, ROM loading and host integration |
 | [Testing](docs/TESTING.md) | Build and reproducible regression procedures |
+| [Core SDK](core/README.md) | Standalone library and integration |
+| [C API reference](core/docs/API.md) | Public ABI contracts |
+| [Release notes](RELEASE_NOTES.md) | Release scope and limitations |
 | [Changelog](CHANGELOG.md) | Version history |
 | [Third-party notices](THIRD_PARTY_NOTICES.md) | Attribution and component license information |
 
