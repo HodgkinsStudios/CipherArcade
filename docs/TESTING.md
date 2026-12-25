@@ -1,4 +1,4 @@
-# Testing
+# CipherArcade testing and validation
 
 ## Build and basic checks (ROM-free)
 
@@ -9,7 +9,7 @@ ctest --test-dir build --output-on-failure
 ./launch.sh --list-games
 ```
 
-## Private ROM fixture tests
+## ROM-backed integration tests
 
 The following tests require ROMs you are authorized to use; no ROM fixture is distributed. Assemble the exact supported ROM set for each game in a directory with filenames matching the internal ROM ID plus `.zip` (see [compatibility](COMPATIBILITY.md)). The archive entries themselves can have any names.
 
