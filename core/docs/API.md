@@ -1,4 +1,4 @@
-# Public core API — ABI 1
+# CipherArcade public core API — ABI 1
 
 `<cipherarcade/core.h>` is the C ABI. Exported `ca_*` functions use fixed-width integers, opaque handles, ordinary C pointers, and no C++ exceptions across the boundary. Check `ca_abi_version() == CA_ABI_VERSION` before use. ABI 1 uses the platform's native pointer width, alignment and `size_t`; foreign-language bindings must match the actual C layout. `ca_core_version()` returns the application/core source version (currently 0.1). SONAME `libcipherarcade_core.so.1` identifies the ABI generation; application versioning is independent.
 
