@@ -2,13 +2,14 @@
 
 HodgkinsStudios · Linux · C++17 implementation · C ABI 1
 
-This directory is a standalone buildable copy of the complete CipherArcade backend, with all 45 existing board drivers and 665 ROM chip manifest entries. It has no dependency on X11, GTK, SDL, ALSA, a window manager, gamepad devices or file dialogs. It supplies verified archive/directory loading, machine lifecycle, input, native video, PCM audio and supported persistent data. It does not ship game ROMs.
+This directory is a standalone implementation of the complete CipherArcade backend, with all 45 existing board drivers and 665 ROM chip manifest entries. It has no dependency on X11, GTK, SDL, ALSA, a window manager, gamepad devices or file dialogs. It supplies verified archive/directory loading, machine lifecycle, input, native video, PCM audio and supported persistent data. It does not ship game ROMs.
 
 ## Build and install
 
 From this directory:
 
 ```sh
+sudo apt update
 sudo apt install build-essential cmake libarchive-dev libssl-dev
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j4
