@@ -1,6 +1,10 @@
-# CipherArcade 0.1
+# CipherArcade 0.1 — Release notes
+
+## Overview
 
 The first release of CipherArcade unifies 45 existing arcade emulators in one native Ubuntu/Linux application. It supports content-verified ZIP and 7z ROM loading, shared audio/video output, per-game keyboard and gamepad mappings, and fullscreen with a hover menu. All 45 titles passed automated integration checks, and the maintainer reports playing and testing each title.
+
+## Compatibility and limitations
 
 - See [the supported game list](docs/COMPATIBILITY.md) for the exact scope of ROM support.
 - See [the README](README.md) for building and running on Ubuntu.
