@@ -10,6 +10,8 @@ CipherArcade is a native multi-arcade emulator that brings 45 dedicated arcade m
 
 See the [compatibility list](docs/COMPATIBILITY.md) for supported games, ROM requirements and the scope of testing.
 
+**Platform support:** Linux (available), Windows and macOS (coming soon).
+
 ## Features
 
 - ZIP and 7z archives, verified by SHA-256 of individual ROM chips rather than filenames.
