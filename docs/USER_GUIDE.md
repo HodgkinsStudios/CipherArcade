@@ -1,4 +1,4 @@
-# User guide
+# CipherArcade desktop user guide
 
 ## ROM loading
 
@@ -8,11 +8,11 @@ Use `./launch.sh --verify-rom /path/to/archive.zip` to check a set. The authorit
 
 ## Display
 
-Windowed is the default at startup. System > Windowed and Fullscreen are mutually exclusive. Esc switches modes and is reserved from game bindings. Fullscreen preserves aspect ratio and overlays the menu when the mouse reaches the top 26 pixels. The game does not reset or change viewport size when the menu is revealed. Returning to Windowed restores the previous window geometry. Presentation uses off-screen composition, not VSync; some display setups may exhibit tearing. EWMH-capable desktop window managers handle native fullscreen; bare X11 uses a screen-sized borderless window.
+Windowed is the default at startup. **System → Windowed** and **System → Fullscreen** are mutually exclusive. Esc switches modes and is reserved from game bindings. Fullscreen preserves aspect ratio and overlays the menu when the mouse reaches the top 26 pixels. The game does not reset or change viewport size when the menu is revealed. Returning to Windowed restores the previous window geometry. Presentation uses off-screen composition, not VSync; some display setups may exhibit tearing. EWMH-capable desktop window managers handle native fullscreen; bare X11 uses a screen-sized borderless window.
 
 ## Inputs
 
-Config > Input pauses emulation. Select a title, player and keyboard/gamepad profile, then select a control to capture a new binding. Unassign removes a binding; Reset to Default restores defaults for the selected profile; Save persists changes; Return closes the editor. A second Return confirms discarding unsaved changes. Both player profiles are available even when a particular machine does not expose all second-player actions. Unused controls are labelled.
+**Config → Input** pauses emulation. Select a title, player and keyboard/gamepad profile, then select a control to capture a new binding. Unassign removes a binding; Reset to Default restores defaults for the selected profile; Save persists changes; Return closes the editor. A second Return confirms discarding unsaved changes. Both player profiles are available even when a particular machine does not expose all second-player actions. Unused controls are labelled.
 
 The first 16 Linux joystick device nodes are scanned, with up to two devices assigned. Mapped meaningful input switches the player to keyboard or gamepad; unplugging falls back to keyboard. Physical button numbers depend on the controller driver. Ensure the desktop user can access the joystick devices. Rebind controls if the defaults differ from your hardware.
 
