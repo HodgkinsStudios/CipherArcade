@@ -8,7 +8,7 @@
 | Automated ZIP/7z and lifecycle tests | **45/45 PASS** |
 | Maintainer-reported physical gameplay testing | **45/45 tested** |
 
-**Scope:** one verified donor ROM set per title. The automated tests exercise loading, frame execution, audio generation and machine lifecycle; they do not certify cycle-perfect accuracy or every game mode. On December 13, 2026, the maintainer reported having played and tested every game in CP003. No per-title session logs, completion claims or detailed peripheral results were supplied, so the table records that report rather than claiming independent physical verification. The CP005 library separation retains all original board implementations and ROM manifests byte-for-byte; see [CP005 results](validation/TEST_RESULTS_CP005.txt). Physical testing refers to CP003, not a new physical test of CP005.
+**Scope:** one verified ROM set per title. The automated tests exercise loading, frame execution, audio generation and machine lifecycle; they do not certify cycle-perfect accuracy or every game mode. On December 13, 2026, the maintainer reported having played and tested every game in the December 13 validation baseline (CP003). No per-title session logs, completion claims or detailed peripheral results were supplied, so the table records that report rather than claiming independent physical verification. The CP005 library separation retains all original board implementations and ROM manifests byte-for-byte; see [CP005 results](validation/TEST_RESULTS_CP005.txt). Physical testing refers to CP003, not a new physical test of CP005.
 
 | Game | Internal ROM ID | Required chips | Automated | Maintainer gameplay | Notes |
 | --- | --- | ---: | --- | --- | --- |
